@@ -1,0 +1,12 @@
+<nav class="navbar">
+    <h1>EmployeeManagement</h1>
+    <div>
+        <ng-container *ngIf="isLoggedIn()">
+            <a routerLink="/add-employees">Add Employee</a>
+            <a routerLink="/employee-list">Employee List</a>
+            <a (click)="logout()" style="cursor:pointer">Logout</a>
+        </ng-container>
+    </div>
+</nav>
+
+<router-outlet></router-outlet>

@@ -1,0 +1,67 @@
+
+<div class="container">
+
+  <h2>Add Employee</h2>
+
+  <form #employeeForm="ngForm"
+        (ngSubmit)="saveEmployee()">
+
+    <div class="form-group">
+      <label>Employee Name</label>
+
+      <input
+        type="text"
+        name="name"
+        [(ngModel)]="employee.name"
+        required
+        placeholder="Enter employee name">
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="employee.email"
+        required
+        email
+        placeholder="Enter email">
+    </div>
+
+    <div class="form-group">
+      <label>Phone Number</label>
+
+      <input
+        type="tel"
+        name="phone"
+        [(ngModel)]="employee.phone"
+        required
+        pattern="[0-9]{10}"
+        placeholder="Enter 10 digit phone number">
+    </div>
+
+    <div class="form-group">
+      <label>Gender</label>
+
+      <select
+        name="gender"
+        [(ngModel)]="employee.gender"
+        required>
+
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+
+      </select>
+    </div>
+
+    <button type="submit"
+            [disabled]="employeeForm.invalid">
+      Save Employee
+    </button>
+
+  </form>
+
+</div>

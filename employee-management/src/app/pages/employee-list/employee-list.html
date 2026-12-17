@@ -1,0 +1,44 @@
+
+<div class="container">
+
+  <h2>Employee List</h2>
+
+  <p>Total Employees: {{ employees.length }}</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Gender</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      @for (employee of employees; track employee.id) {
+
+        <tr>
+          <td>{{ employee.id }}</td>
+          <td>{{ employee.name }}</td>
+          <td>{{ employee.email }}</td>
+          <td>{{ employee.phone }}</td>
+          <td>{{ employee.gender }}</td>
+          <td><button (click)="deleteEmployee(employee.id!)">Delete</button></td>
+        </tr>
+
+      } @empty {
+
+        <tr>
+          <td colspan="6">No employees found</td>
+        </tr>
+
+      }
+
+    </tbody>
+  </table>
+
+</div>
