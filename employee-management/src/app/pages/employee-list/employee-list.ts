@@ -24,10 +24,14 @@ export class EmployeeList implements OnInit {
   }
 
   loadEmployees(): void {
+    console.info('Loading employees...');
     this.employeeService.getEmployees().subscribe({
       next: (data) => {
+        console.info('Employees Api  request successful:');
+        console.table(data);
         this.employees = [...data];
         this.cdr.detectChanges();
+        console.info('Employees loaded successfully.');
       },
       error: (error) => {
         console.error('GET API Error:', error);
@@ -48,4 +52,5 @@ export class EmployeeList implements OnInit {
       });
     }
   }
+ 
 }
