@@ -28,3 +28,7 @@ EXPOSE 80
 
 # Start Nginx
 CMD ["nginx", "-g", "daemon off;"]
+
+#to run the docker image -> docker build -t employee-frontend . 
+# docker run -d -p 80:80 employee-frontend to run the docker image - > docker run -d -p 4200:80 --name employee-frontend employee-frontend
+
